@@ -17,7 +17,7 @@
 .reporter-card:hover{transform:translateY(-4px);border-color:#05d9ff88;box-shadow:0 14px 35px #0004}
 .reporter-photo{position:relative;aspect-ratio:1.25;overflow:hidden;background:#0c1c36}
 .reporter-photo:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(0deg,#07112ae8,transparent);pointer-events:none}
-.reporter-portrait{background-image:url("stadionreporter-assets/contact-sheet.jpg");background-size:300% 200%;background-repeat:no-repeat;transition:filter .25s}
+.reporter-portrait{background-image:url("/stadionreporter-contact-sheet.jpg");background-size:300% 200%;background-repeat:no-repeat;transition:filter .25s}
 .reporter-portrait-01{background-position:0 0}
 .reporter-portrait-02{background-position:50% 0}
 .reporter-portrait-03{background-position:100% 0}
