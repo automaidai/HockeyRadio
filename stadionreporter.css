@@ -1,0 +1,43 @@
+.stadionreporter-page{padding-bottom:88px}
+.reporter-hero{position:relative;overflow:hidden;min-height:440px;background:radial-gradient(ellipse at 75% 45%,#0b3d6270,transparent 40%),linear-gradient(112deg,#07112a 0%,#0b1c39 55%,#07112a 100%);border-bottom:1px solid #05d9ff24}
+.reporter-hero-inner{position:relative;z-index:1;padding-top:86px;padding-bottom:70px}
+.reporter-hero .eyebrow,.reporter-section .eyebrow,.reporter-join .eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}
+.reporter-hero h1,.reporter-join h2{margin:13px 0 19px;font:800 clamp(48px,8vw,82px)/.88 var(--heading);letter-spacing:-1px;color:#fff}
+.reporter-hero h1 span,.reporter-join h2 span,.reporter-section-top h2 span{color:var(--cyan)}
+.reporter-lead{max-width:660px;margin:0;color:#c1cde0;font-size:16px;line-height:1.8}
+.reporter-scroll{display:inline-flex;align-items:center;gap:14px;margin-top:29px;color:#fff;font-size:10px;font-weight:800;letter-spacing:1.8px}
+.reporter-scroll span{color:var(--cyan);font-size:17px}
+.reporter-hero-glow{position:absolute;right:4%;top:18%;width:260px;height:260px;border:1px solid #05d9ff24;border-radius:50%;box-shadow:0 0 0 35px #05d9ff08,0 0 0 70px #05d9ff05;pointer-events:none}
+.reporter-section{padding-top:76px;padding-bottom:92px}
+.reporter-section-top{align-items:end;margin-bottom:29px}
+.reporter-section-top h2{margin:10px 0 0;font:800 clamp(36px,5vw,52px)/.98 var(--heading);letter-spacing:.1px;color:#fff}
+.reporter-intro{max-width:340px;margin:0 0 4px;color:#9badc7;font-size:13px;line-height:1.7}
+.reporter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.reporter-card{overflow:hidden;background:linear-gradient(145deg,#102344,#0a1830);border:1px solid #1a3454;border-radius:13px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.reporter-card:hover{transform:translateY(-4px);border-color:#05d9ff88;box-shadow:0 14px 35px #0004}
+.reporter-photo{position:relative;aspect-ratio:1.25;overflow:hidden;background:#0c1c36}
+.reporter-photo:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(0deg,#07112ae8,transparent);pointer-events:none}
+.reporter-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;transition:transform .35s}
+.reporter-card:hover .reporter-photo img{transform:scale(1.035)}
+.demo-label{position:absolute;z-index:1;top:13px;left:13px;padding:6px 9px;border:1px solid #05d9ff70;border-radius:4px;background:#07112ad9;color:#86edff;font-size:8px;font-weight:800;letter-spacing:1.5px}
+.reporter-number{position:absolute;z-index:1;right:14px;bottom:9px;color:#ffffff66;font:700 30px/1 var(--heading)}
+.reporter-card-body{padding:16px 18px 19px}
+.reporter-card-body .eyebrow{margin:0 0 5px;font-size:8px;letter-spacing:1.7px;color:#94a8c5}
+.reporter-card-body h3{margin:0;color:#fff;font-size:18px;font-weight:800}
+.reporter-team{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:#b5c5dc;font-size:12px;font-weight:600}
+.reporter-team span{color:var(--cyan);font-size:10px}
+.reporter-join{position:relative;overflow:hidden;background:linear-gradient(110deg,#0d2344,#0a1730 72%);border-top:1px solid #05d9ff2b;border-bottom:1px solid #05d9ff2b}
+.reporter-join:after{content:"";position:absolute;right:-90px;top:-180px;width:450px;height:450px;border:1px solid #05d9ff28;border-radius:50%;box-shadow:0 0 0 40px #05d9ff08,0 0 0 80px #05d9ff05;pointer-events:none}
+.reporter-join-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:center;padding-top:66px;padding-bottom:68px}
+.reporter-join h2{font-size:clamp(43px,6vw,62px);margin-bottom:20px}
+.reporter-join-inner>div:first-child>p:last-child{max-width:590px;margin:0;color:#bac8dc;font-size:14px;line-height:1.8}
+.reporter-join-action{padding:25px 27px;border:1px solid #05d9ff3d;border-radius:12px;background:#07112a8a}
+.reporter-join-action>p{margin:0 0 18px;color:#fff;font-size:18px;font-weight:700;line-height:1.45}
+.reporter-join-action .button{display:inline-flex;gap:12px;align-items:center}
+.reporter-join-action small{display:block;margin-top:13px;color:#9badc7;font-size:10px;line-height:1.6}
+.stadionreporter-page .footer{padding-top:38px}
+.stadionreporter-page .radio-player{z-index:20}
+@media(max-width:900px){.reporter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.reporter-join-inner{gap:35px}}
+@media(max-width:760px){.reporter-hero{min-height:0}.reporter-hero-inner{padding-top:62px;padding-bottom:54px}.reporter-hero-glow{right:-160px;top:2%;width:250px;height:250px}.reporter-section{padding-top:56px;padding-bottom:65px}.reporter-section-top{display:block}.reporter-intro{margin-top:15px}.reporter-grid{gap:13px}.reporter-join-inner{grid-template-columns:1fr;gap:25px;padding-top:52px;padding-bottom:54px}}
+@media(max-width:480px){.reporter-grid{grid-template-columns:1fr}.reporter-photo{aspect-ratio:1.45}.reporter-card-body{padding:14px 16px 17px}.reporter-card-body h3{font-size:17px}.reporter-join-action{padding:20px}.reporter-hero h1{font-size:51px}.reporter-lead{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.reporter-card,.reporter-photo img{transition:none}}
