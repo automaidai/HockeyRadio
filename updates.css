@@ -145,4 +145,5 @@
 
 /* Soft cyan light above the header logo. */
 .header .brand{position:relative;isolation:isolate}
-.header .brand::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:-12px;height:24px;background:radial-gradient(ellipse at center bottom,rgba(5,217,255,.25) 0,rgba(5,217,255,.1) 42%,transparent 76%);filter:blur(8px);pointer-events:none}
+.header .brand::before{content:"";position:absolute;z-index:0;left:5%;right:5%;top:-10px;height:30px;background:radial-gradient(ellipse at center bottom,rgba(5,217,255,.34) 0,rgba(5,217,255,.15) 38%,transparent 76%);filter:blur(8px);pointer-events:none}
+.header .brand img{position:relative;z-index:1}
