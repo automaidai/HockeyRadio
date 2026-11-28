@@ -141,3 +141,8 @@
 @media(max-width:760px){.ehn-promotion{margin-top:40px;margin-bottom:40px}.warrior-banner-label,.ehn-banner-label{left:24px}.ehn-banner{gap:18px;padding:31px 24px 24px;flex-wrap:wrap}.ehn-logo{width:165px;height:55px}.ehn-copy{flex-basis:100%}.ehn-ad-copy{font-size:30px;white-space:normal}.ehn-ad-subcopy{font-size:9px;letter-spacing:1.5px}.ehn-cta{flex-basis:100%;margin-top:2px}}
 @media(max-width:450px){.ehn-banner{gap:15px;padding:29px 16px 18px}.warrior-banner-label,.ehn-banner-label{left:16px}.ehn-logo{width:145px;height:49px}.ehn-ad-copy{font-size:clamp(21px,6.8vw,28px)}.ehn-ad-subcopy{font-size:8px;letter-spacing:1.1px}.ehn-cta{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.ehn-banner,.ehn-cta{transition:none}}
+
+
+/* Soft cyan light above the header logo. */
+.header .brand{position:relative;isolation:isolate}
+.header .brand::before{content:"";position:absolute;z-index:-1;left:9%;right:9%;top:-12px;height:24px;background:radial-gradient(ellipse at center bottom,rgba(5,217,255,.25) 0,rgba(5,217,255,.1) 42%,transparent 76%);filter:blur(8px);pointer-events:none}
