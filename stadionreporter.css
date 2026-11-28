@@ -17,8 +17,14 @@
 .reporter-card:hover{transform:translateY(-4px);border-color:#05d9ff88;box-shadow:0 14px 35px #0004}
 .reporter-photo{position:relative;aspect-ratio:1.25;overflow:hidden;background:#0c1c36}
 .reporter-photo:after{content:"";position:absolute;inset:48% 0 0;background:linear-gradient(0deg,#07112ae8,transparent);pointer-events:none}
-.reporter-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%;transition:transform .35s}
-.reporter-card:hover .reporter-photo img{transform:scale(1.035)}
+.reporter-portrait{background-image:url("stadionreporter-assets/contact-sheet.jpg");background-size:300% 200%;background-repeat:no-repeat;transition:filter .25s}
+.reporter-portrait-01{background-position:0 0}
+.reporter-portrait-02{background-position:50% 0}
+.reporter-portrait-03{background-position:100% 0}
+.reporter-portrait-04{background-position:0 100%}
+.reporter-portrait-05{background-position:50% 100%}
+.reporter-portrait-06{background-position:100% 100%}
+.reporter-card:hover .reporter-portrait{filter:brightness(1.08)}
 .demo-label{position:absolute;z-index:1;top:13px;left:13px;padding:6px 9px;border:1px solid #05d9ff70;border-radius:4px;background:#07112ad9;color:#86edff;font-size:8px;font-weight:800;letter-spacing:1.5px}
 .reporter-number{position:absolute;z-index:1;right:14px;bottom:9px;color:#ffffff66;font:700 30px/1 var(--heading)}
 .reporter-card-body{padding:16px 18px 19px}
@@ -40,4 +46,4 @@
 @media(max-width:900px){.reporter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.reporter-join-inner{gap:35px}}
 @media(max-width:760px){.reporter-hero{min-height:0}.reporter-hero-inner{padding-top:62px;padding-bottom:54px}.reporter-hero-glow{right:-160px;top:2%;width:250px;height:250px}.reporter-section{padding-top:56px;padding-bottom:65px}.reporter-section-top{display:block}.reporter-intro{margin-top:15px}.reporter-grid{gap:13px}.reporter-join-inner{grid-template-columns:1fr;gap:25px;padding-top:52px;padding-bottom:54px}}
 @media(max-width:480px){.reporter-grid{grid-template-columns:1fr}.reporter-photo{aspect-ratio:1.45}.reporter-card-body{padding:14px 16px 17px}.reporter-card-body h3{font-size:17px}.reporter-join-action{padding:20px}.reporter-hero h1{font-size:51px}.reporter-lead{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.reporter-card,.reporter-photo img{transition:none}}
+@media(prefers-reduced-motion:reduce){.reporter-card,.reporter-portrait{transition:none}}
