@@ -123,3 +123,21 @@
 @media(max-width:760px){.warrior-promotion{margin-bottom:40px}.warrior-banner{gap:18px;padding:31px 24px 24px;flex-wrap:wrap}.warrior-brand img{width:56px;height:56px}.warrior-brand>span{font-size:18px}.warrior-brand strong{font-size:11px}.warrior-copy{flex-basis:100%}.warrior-ad-copy{font-size:30px;white-space:normal}.warrior-ad-subcopy{font-size:9px;letter-spacing:1.6px}.warrior-cta{flex-basis:100%;margin-top:2px}}
 @media(max-width:450px){.warrior-banner{gap:15px;padding:29px 16px 18px}.warrior-brand img{width:50px;height:50px}.warrior-ad-copy{font-size:clamp(22px,7.2vw,28px)}.warrior-ad-subcopy{font-size:8px;letter-spacing:1.3px}.warrior-cta{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.warrior-banner,.warrior-cta{transition:none}}
+
+/* Advertising labels and the Eishockey NEWS banner. */
+.warrior-banner-label{position:absolute;left:40px;top:10px;font-size:8px;letter-spacing:1.6px;color:#aeb1b4}
+.ehn-promotion{margin-top:0;margin-bottom:64px}
+.ehn-banner{position:relative;isolation:isolate;display:flex;align-items:center;gap:34px;width:100%;min-height:145px;padding:32px 40px;border:1px solid #ffffff2a;border-radius:12px;background:linear-gradient(112deg,#050607 0%,#111315 56%,#050607 100%);overflow:hidden;transition:border-color .2s,background .2s}
+.ehn-banner:after{content:'';position:absolute;z-index:-1;width:260px;height:260px;right:-90px;top:-95px;border:1px solid #05d9ff55;border-radius:50%;box-shadow:0 0 0 28px #05d9ff0a,0 0 0 56px #05d9ff07}
+.ehn-banner:hover{border-color:var(--cyan);background:linear-gradient(112deg,#08090a 0%,#17191a 56%,#08090a 100%)}
+.ehn-banner-label{position:absolute;left:40px;top:10px;font-size:8px;letter-spacing:1.6px;color:#a8b6d8}
+.ehn-logo{width:190px;height:64px;object-fit:contain;flex-shrink:0}
+.ehn-copy{min-width:0;display:flex;flex-direction:column;gap:8px;flex:1}
+.ehn-ad-copy{font:800 34px/1 var(--heading);letter-spacing:.2px;color:#fff;white-space:nowrap}
+.ehn-ad-copy i{font-style:normal;color:var(--cyan);padding:0 4px}
+.ehn-ad-subcopy{font-size:10px;font-weight:700;letter-spacing:1.8px;color:#aeb1b4}
+.ehn-cta{display:flex;align-items:center;justify-content:center;flex-shrink:0;min-height:48px;padding:12px 22px;border-radius:24px;background:var(--cyan);color:#07112a;font-size:12px;font-weight:800;white-space:nowrap;transition:background .2s,transform .2s}
+.ehn-banner:hover .ehn-cta{background:#64e7ff;transform:translateY(-1px)}
+@media(max-width:760px){.ehn-promotion{margin-bottom:40px}.warrior-banner-label,.ehn-banner-label{left:24px}.ehn-banner{gap:18px;padding:31px 24px 24px;flex-wrap:wrap}.ehn-logo{width:165px;height:55px}.ehn-copy{flex-basis:100%}.ehn-ad-copy{font-size:30px;white-space:normal}.ehn-ad-subcopy{font-size:9px;letter-spacing:1.5px}.ehn-cta{flex-basis:100%;margin-top:2px}}
+@media(max-width:450px){.ehn-banner{gap:15px;padding:29px 16px 18px}.warrior-banner-label,.ehn-banner-label{left:16px}.ehn-logo{width:145px;height:49px}.ehn-ad-copy{font-size:clamp(21px,6.8vw,28px)}.ehn-ad-subcopy{font-size:8px;letter-spacing:1.1px}.ehn-cta{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ehn-banner,.ehn-cta{transition:none}}
