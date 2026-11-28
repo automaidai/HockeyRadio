@@ -101,3 +101,7 @@
 .program.section{padding-bottom:18px}
 #sender.section{padding-top:24px}
 @media(max-width:760px){.program.section{padding-bottom:12px}#sender.section{padding-top:20px}}
+
+/* Give the greeting panel a little more room from the right edge. */
+@media(min-width:761px){.hero-greeting{right:max(72px,calc((100vw - 1296px)/2))}}
+@media(min-width:761px) and (max-width:1150px){.hero-greeting{right:52px}}
