@@ -80,7 +80,7 @@
 /* One compact programme row, with horizontal swiping on narrow screens. */
 .program-grid:not(.is-infos){
   display:grid;grid-template-columns:none;grid-template-rows:auto;
-  grid-auto-flow:column;grid-auto-columns:148px;gap:10px;
+  grid-auto-flow:column;grid-auto-columns:minmax(148px,calc(20% - 11.2px));gap:10px;
   overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
   scroll-padding-inline:3px;padding:3px 3px 14px;
   scrollbar-width:thin;scrollbar-color:var(--cyan) transparent;
