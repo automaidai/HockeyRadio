@@ -15,6 +15,7 @@ $('studio-title').hidden=!studio.headline;
 if(studio.headline)$('studio-title').innerHTML=studio.second?`${studio.headline}<br><span>${studio.second}</span>`:studio.headline;
 $('studio-intro').hidden=!studio.intro;
 $('studio-intro').textContent=studio.intro;
+if(studioKey==='stadionreporter'){$('studio-kicker').hidden=true;$('studio-title').hidden=true;$('studio-intro').hidden=true;}
 $('studio-hint').textContent=studio.hint;
 $('recording-heading').textContent=studio.topic?'Beitrag aufnehmen':`Aufnahme · ${studio.label}`;
 $('recording-help').textContent=studio.fixedMusic?'Das Mikrofon wird erst nach deinem Klick aktiviert. Das feste HockeyRadio-Musikbett wird beim Erstellen der MP3 automatisch beigemischt.':studio.customPage?'Das Mikrofon wird erst nach deinem Klick aktiviert. Eine neue Aufnahme ersetzt die bisherige. Das passende MP3-Intro wird automatisch an den Anfang gesetzt.':'Das Mikrofon wird erst nach deinem Klick aktiviert. Eine neue Aufnahme ersetzt die bisherige. Bitte nutze nur Musik, die für die Ausstrahlung freigegeben ist.';
