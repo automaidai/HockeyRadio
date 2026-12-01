@@ -27,7 +27,7 @@ $('news-partner-logo').hidden=!studio.topic;
 $('studio-fields').hidden=!studio.leagueSelect;
 $('studio-music-field').hidden=!studio.fixedMusic;
 $('custom-music-field').hidden=studio.topic||studio.fixedMusic||studio.customPage;
-if(studio.customPage)document.querySelector('.mixers').hidden=true;
+if(studio.customPage){document.querySelector('.mixers').hidden=true;document.querySelector('.mixers').style.display='none';}
 if(studio.fixedMusic)$('studio-music-name').textContent='HockeyRadio Background';
 if(studio.leagueSelect){
  const field=document.createElement('div');field.className='field';
