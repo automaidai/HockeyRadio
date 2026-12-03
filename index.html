@@ -8,6 +8,23 @@
   <meta name="theme-color" content="#07112a">
   <meta property="og:title" content="HockeyRadio – Dein Eishockey. Dein Radio."><meta property="og:description" content="Eishockey im Ohr. Musik im Blut. Jetzt den Livestream einschalten."><meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="updates.css">
+
+  <style>
+    .listening-platforms{padding-top:34px;padding-bottom:48px}
+    .listening-platforms>.eyebrow{text-align:center;margin:0 0 24px;color:#dfeafa;letter-spacing:.13em}
+    .listening-platforms-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .listening-platform{min-width:0;min-height:110px;padding:20px 10px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:15px;text-align:center;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);border-radius:11px;color:#fff;text-decoration:none}
+    .listening-platform img{display:block;width:min(100%,140px);max-height:37px;object-fit:contain;filter:grayscale(1) brightness(0) invert(1)}
+    .listening-platform-wordmark{display:block;color:white;font:700 clamp(20px,2.1vw,27px)/1 'Inter',Arial,sans-serif;letter-spacing:-.05em}
+    .listening-platform-wordmark--radioking{font-weight:800;letter-spacing:-.07em}
+    .listening-platform-action{font-size:10px;font-weight:700;letter-spacing:.095em;text-transform:uppercase;color:#b5c5e1}
+    .listening-platform--active{transition:background .2s,border-color .2s,transform .2s}
+    .listening-platform--active:hover,.listening-platform--active:focus-visible{background:rgba(255,255,255,.095);border-color:rgba(255,255,255,.45);transform:translateY(-2px)}
+    .listening-platform--coming{opacity:.63;cursor:default}
+    @media(max-width:850px){.listening-platforms-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:520px){.listening-platforms{padding-top:28px;padding-bottom:30px}.listening-platforms>.eyebrow{font-size:11px}.listening-platforms-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.listening-platform{min-height:91px;padding:14px 8px;gap:12px}.listening-platform-wordmark{font-size:22px}.listening-platform img{max-height:30px}}
+    @media(prefers-reduced-motion:reduce){.listening-platform--active{transition:none}}
+  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -40,6 +57,27 @@
   <section class="program wrap section" id="programm" aria-label="Programm und Infos">
     <div class="program-tools"><div class="program-switch" role="group" aria-label="Programm oder Infos anzeigen"><button type="button" data-view="programme" aria-pressed="true">Programm</button><button type="button" data-view="infos" aria-pressed="false">Infos</button></div><button type="button" class="now-program" id="now-program" aria-label="Zum aktuellen Programm"><span class="live-dot" aria-hidden="true"></span><span id="now-program-text">HockeyRadio · Livestream</span><span aria-hidden="true">↗</span></button></div><div class="week" role="group" aria-label="Programmtag auswählen"><button data-day="0" aria-pressed="true">Mo</button><button data-day="1" aria-pressed="false">Di</button><button data-day="2" aria-pressed="false">Mi</button><button data-day="3" aria-pressed="false">Do</button><button data-day="4" aria-pressed="false">Fr</button><button data-day="5" aria-pressed="false">Sa</button><button data-day="6" aria-pressed="false">So</button><span>Alle Zeiten in deutscher Ortszeit</span></div>
     <div class="program-grid" id="program-grid"></div>
+  </section>
+
+  <section class="listening-platforms section wrap" aria-labelledby="listening-platforms-title">
+    <p class="eyebrow" id="listening-platforms-title">HOCKEYRADIO AUF DEINER LIEBLINGSPLATTFORM</p>
+    <div class="listening-platforms-grid" aria-label="HockeyRadio auf Radio- und Musikplattformen">
+      <a class="listening-platform listening-platform--active" href="https://tunein.com/radio/Hockey-Radio-s365657/" target="_blank" rel="noopener noreferrer" aria-label="HockeyRadio auf TuneIn anhören (öffnet in neuem Tab)">
+        <img src="https://cdn.simpleicons.org/tunein/FFFFFF" alt="TuneIn" loading="lazy"><span class="listening-platform-action">Jetzt hören ↗</span>
+      </a>
+      <a class="listening-platform listening-platform--active" href="https://hockey-radio.page.radio/" target="_blank" rel="noopener noreferrer" aria-label="HockeyRadio bei RadioKing anhören (öffnet in neuem Tab)">
+        <span class="listening-platform-wordmark listening-platform-wordmark--radioking" aria-hidden="true">RadioKing</span><span class="listening-platform-action">Jetzt hören ↗</span>
+      </a>
+      <div class="listening-platform listening-platform--coming" aria-label="radio.de: Demnächst verfügbar">
+        <span class="listening-platform-wordmark" aria-hidden="true">radio.de</span><span class="listening-platform-action">Demnächst</span>
+      </div>
+      <div class="listening-platform listening-platform--coming" aria-label="Apple Music: Demnächst verfügbar">
+        <img src="https://cdn.simpleicons.org/applemusic/FFFFFF" alt="Apple Music" loading="lazy"><span class="listening-platform-action">Demnächst</span>
+      </div>
+      <div class="listening-platform listening-platform--coming" aria-label="Amazon Music: Demnächst verfügbar">
+        <img src="https://d5fx445wy2wpk.cloudfront.net/static/logo.svg" alt="Amazon Music" loading="lazy"><span class="listening-platform-action">Demnächst</span>
+      </div>
+    </div>
   </section>
   <section class="section wrap" id="sender" aria-labelledby="sender-title"><div class="section-top"><div><p class="eyebrow">MEHR ALS DIE DRITTELPAUSE</p><h2 id="sender-title">DEIN SPORT. DEIN SOUND.</h2></div><span class="corner-label">ON AIR. IM HERZEN.</span></div><div class="feature-grid"><article class="feature station"><img src="logo-1.svg" width="250" height="108" alt="HockeyRadio"><p class="eyebrow">DER SENDER</p><h3>EISHOCKEY IM OHR.</h3><p>HockeyRadio bringt Eishockey und Musik zusammen. Für den Weg zur Halle, die Zeit im Büro und deinen Feierabend.</p><button class="text-link play-trigger">Stream einschalten <span>↗</span></button></article><article class="feature"><span class="feature-icon">♫</span><p class="eyebrow">DIE MUSIK</p><h3>DER SOUND ZUM SPIEL.</h3><p>Vom ersten Bully bis Overtime: Hockey & Hits begleitet deinen Tag, Gameday Warmup bringt die Stadionhits und am Abend läuft dein Soundtrack nach der Schlusssirene.</p><button class="text-link play-trigger">Jetzt reinhören <span>↗</span></button></article><article class="feature"><img src="partner-eishockeynews.svg" width="250" height="95" alt="Eishockey NEWS" style="max-width:100%;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)"><p class="eyebrow">DIE NEWS</p><h3>NAH DRAN. AUF DEM EIS.</h3><p>Was bewegt die DEL2, die Oberligen und die Bayernliga? In Zusammenarbeit mit der Fachzeitschrift Eishockey NEWS bringen wir euch die Nachrichten aus den Ligen direkt ins Ohr. So bleibt ihr auch zwischen den Spieltagen auf dem Laufenden.</p><button class="text-link play-trigger">News im Stream hören <span>↗</span></button></article></div></section>
   <div class="sprade-promotion wrap" aria-label="Werbung für SpradeTV">
