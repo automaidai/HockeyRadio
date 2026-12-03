@@ -2,12 +2,12 @@
 (() => {
   const colors={'DEL2':'#05d9ff','Oberliga Nord':'#70e1a1','Oberliga Süd':'#ffb85c','Bayernliga':'#c998ff'};
   const leagueOrder=['DEL2','Oberliga Nord','Oberliga Süd','Bayernliga'];
-  const extent={west:4.7,east:15.3,north:55.8,south:46.5,left:54,right:587,top:25,bottom:493};
+  const mapCenter={lon:10.437,lat:55.058,scale:54};
   const state={rows:[],filter:'Alle',selected:null};
   const points=document.querySelector('#weather-points'),list=document.querySelector('#weather-list'),status=document.querySelector('#weather-status');
   const svgNS='http://www.w3.org/2000/svg';
   const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const project=(lat,lon)=>({x:extent.left+(lon-extent.west)/(extent.east-extent.west)*(extent.right-extent.left),y:extent.top+(extent.north-lat)/(extent.north-extent.south)*(extent.bottom-extent.top)});
+  const project=(lat,lon)=>({x:320+(lon-mapCenter.lon)*mapCenter.scale*Math.cos(51*Math.PI/180),y:45+(mapCenter.lat-lat)*mapCenter.scale});
   const tempText=value=>`${Number(value)>0?'+':''}${Number(value).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})} °C`;
   const shortLabel=value=>value.replace('Oberliga ','OL ').replace('Bayernliga','BYL');
   function applyFilter(){
