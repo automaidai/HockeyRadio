@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eishockeywetter – Temperaturen an den Spielorten | HockeyRadio</title>
+  <meta name="description" content="Aktuelle Temperaturen an den Standorten von DEL2, Oberliga Nord, Oberliga Süd und Bayernliga auf der HockeyRadio-Karte.">
+  <meta name="theme-color" content="#07112a">
+  <meta property="og:title" content="Eishockeywetter | HockeyRadio"><meta property="og:description" content="Aktuelle Temperaturen an den Spielorten auf einen Blick."><meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="updates.css"><link rel="stylesheet" href="eishockeywetter.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="weather-page">
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="header">
+  <a class="brand" href="/" aria-label="HockeyRadio – Startseite"><img src="logo-2.svg" width="234" height="31" alt="HockeyRadio"></a>
+  <nav aria-label="Hauptnavigation"><a href="/">Start</a><a href="/#programm">Programm</a><a class="active" href="/eishockeywetter" aria-current="page">Eishockeywetter</a><a href="/#fragen">Hören &amp; Hilfe</a></nav>
+  <a class="button small" href="https://play.radioking.io/hockey-radio" target="_blank" rel="noopener noreferrer">Jetzt hören <span>↗</span></a>
+  <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" type="button">☰</button>
+</header>
+<main id="main">
+  <section class="weather-hero">
+    <div class="wrap weather-hero-content"><p class="eyebrow">HOCKEYRADIO · WETTER AN DEN SPIELORTEN</p><h1>EISHOCKEY-<span>WETTER.</span></h1><p>Die aktuellen Temperaturen an den Standorten aus DEL2, Oberliga Nord, Oberliga Süd und Bayernliga – auf einen Blick.</p><div class="weather-refresh"><span class="live-dot" aria-hidden="true"></span><span id="weather-status" role="status" aria-live="polite">Wetterdaten werden geladen …</span><span class="refresh-times">Aktualisierung täglich um 08:00 · 12:00 · 14:00 · 18:00 Uhr</span></div></div>
+  </section>
+  <section class="weather-section wrap" aria-labelledby="map-title">
+    <div class="weather-toolbar"><div><p class="eyebrow">56 SPIELORTE · 4 LIGEN</p><h2 id="map-title">TEMPERATUREN AUF DER KARTE</h2></div><div class="weather-filters" role="group" aria-label="Liga auswählen"><button type="button" data-league="Alle" aria-pressed="true">Alle</button><button type="button" data-league="DEL2" aria-pressed="false">DEL2</button><button type="button" data-league="Oberliga Nord" aria-pressed="false">Oberliga Nord</button><button type="button" data-league="Oberliga Süd" aria-pressed="false">Oberliga Süd</button><button type="button" data-league="Bayernliga" aria-pressed="false">Bayernliga</button></div></div>
+    <div class="weather-grid">
+      <div class="map-card" aria-label="Karte mit Temperaturen an den Spielorten">
+        <div class="map-watermark" aria-hidden="true">HOCKEYRADIO</div>
+        <svg id="weather-map" viewBox="0 0 640 520" role="img" aria-labelledby="map-svg-title map-svg-desc">
+          <title id="map-svg-title">Temperaturen an Hockey-Standorten in Deutschland</title><desc id="map-svg-desc">Interaktive Karte mit Messpunkten für DEL2, Oberliga Nord, Oberliga Süd und Bayernliga.</desc>
+          <defs><pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#9db9dd" stroke-opacity=".07" stroke-width="1"/></pattern></defs>
+          <rect width="640" height="520" fill="url(#map-grid)"/>
+          <path class="germany-shape" d="M181 41 218 48 246 39 277 55 310 47 337 62 363 51 388 64 422 53 444 72 470 67 482 91 510 98 519 123 539 138 526 158 538 178 525 203 532 230 514 245 519 270 504 293 513 317 497 334 504 358 487 371 493 397 473 409 468 431 446 439 431 459 405 451 387 469 363 464 345 478 322 465 299 473 279 456 256 457 242 437 218 439 205 417 183 413 175 392 155 381 161 358 144 343 151 319 132 301 147 282 139 260 155 243 145 222 162 207 151 186 166 171 160 148 179 133 170 113 188 101 174 81 190 66Z"/>
+          <path class="map-river" d="M230 94c10 35 17 42 23 64s-4 44 14 67 30 25 36 49 1 36 18 58 22 24 24 59M417 147c-23 17-28 33-38 49s-4 29-19 48M196 304c20-5 36 0 50 13s22 26 39 31"/>
+          <g id="weather-points" aria-live="polite"></g>
+          <text class="map-label" x="307" y="282">DEUTSCHLAND</text><text class="map-label-small" x="24" y="496">Nordsee</text><text class="map-label-small" x="540" y="478">Alpen</text>
+        </svg>
+        <div class="map-legend" id="weather-legend" aria-label="Legende"></div>
+      </div>
+      <aside class="weather-list-card" aria-labelledby="list-title"><div class="weather-list-heading"><div><p class="eyebrow">ÜBERSICHT</p><h3 id="list-title">STANDORTE</h3></div><span id="location-count">–</span></div><div id="weather-list" class="weather-list" aria-live="polite"><p class="weather-placeholder">Die Standorte werden geladen.</p></div></aside>
+    </div>
+    <p class="weather-source">Wetterdaten: Open-Meteo · Aktualisierung über das HockeyRadio-Wettersheet. Einzelne Werte können von der Wetterlage in der Umgebung abweichen.</p>
+  </section>
+</main>
+<footer class="footer wrap"><div class="footer-main"><a href="/" aria-label="Zur HockeyRadio-Startseite"><img src="logo-2.svg" width="230" height="30" alt="HockeyRadio"></a><div class="footer-links"><a href="/">Startseite</a><a href="/#programm">Programm</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div><div class="footer-bottom"><span>© HockeyRadio · Powered by SpradeTV &amp; Blueline</span><span>Dein Eishockey. Dein Radio.</span></div></footer>
+<script src="eishockeywetter.js" defer></script>
+</body>
+</html>
