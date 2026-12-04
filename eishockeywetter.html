@@ -6,16 +6,18 @@
   <meta name="description" content="Aktuelle Temperaturen an den Standorten von DEL2, Oberliga Nord, Oberliga Süd und Bayernliga auf der HockeyRadio-Karte.">
   <meta name="theme-color" content="#07112a">
   <meta property="og:title" content="Eishockeywetter | HockeyRadio"><meta property="og:description" content="Aktuelle Temperaturen an den Spielorten auf einen Blick."><meta property="og:type" content="website">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="updates.css"><link rel="stylesheet" href="eishockeywetter.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="updates.css">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/eishockeywetter.css">
 </head>
 <body class="weather-page">
+<div class="radio-page-content" data-radio-page="weather">
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="header">
   <a class="brand" href="/" aria-label="HockeyRadio – Startseite"><img src="logo-2.svg" width="234" height="31" alt="HockeyRadio"></a>
-  <nav aria-label="Hauptnavigation"><a href="/">Start</a><a href="/#programm">Programm</a><a class="active" href="/eishockeywetter" aria-current="page">Eishockeywetter</a><a href="/#fragen">Hören &amp; Hilfe</a></nav>
-  <a class="button small" href="https://play.radioking.io/hockey-radio" target="_blank" rel="noopener noreferrer">Jetzt hören <span>↗</span></a>
+  <nav aria-label="Hauptnavigation"><a href="/">Start</a><a href="/#programm">Programm</a><a class="active" href="/eishockeywetter" aria-current="page">Eishockeywetter</a><a href="/stadionreporter">Stadionreporter</a><a href="/#fragen">Hören &amp; Hilfe</a></nav>
+  <button class="button small play-trigger" type="button"><span class="play-icon" aria-hidden="true">▶</span> Jetzt hören</button>
   <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false" type="button">☰</button>
 </header>
 <main id="main">
@@ -43,6 +45,13 @@
   </section>
 </main>
 <footer class="footer wrap"><div class="footer-main"><a href="/" aria-label="Zur HockeyRadio-Startseite"><img src="logo-2.svg" width="230" height="30" alt="HockeyRadio"></a><div class="footer-links"><a href="/">Startseite</a><a href="/#programm">Programm</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div><div class="footer-bottom"><span>© HockeyRadio · Powered by SpradeTV &amp; Blueline</span><span>Dein Eishockey. Dein Radio.</span></div></footer>
-<script src="eishockeywetter.js" defer></script>
+</div>
+<aside class="radio-player" aria-label="HockeyRadio Livestream"><div class="player-brand"><img src="logo-1.svg" width="70" height="31" alt="HockeyRadio"><div><span class="on-air"><i></i> HOCKEYRADIO</span><strong id="player-status" role="status">Dein Eishockey. Dein Radio.</strong></div></div><div class="player-center"><button id="player-toggle" class="player-play play-trigger" aria-label="Livestream starten"><span class="play-icon">▶</span></button><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="stream-label">RADIO / LIVE</span></div><div class="player-tools"><button id="mute" aria-label="Ton ausschalten">♪</button><input id="volume" class="volume-control" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Lautstärke"><button id="favorite" aria-label="Sender merken" aria-pressed="false">♡</button><a href="https://play.radioking.io/hockey-radio" target="_blank" rel="noopener noreferrer" aria-label="Stream in neuem Tab öffnen">↗</a></div><audio id="audio" preload="none" src="https://play.radioking.io/hockey-radio"></audio></aside>
+<script src="/schedule.js" defer></script>
+<script src="/programme-data.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/eishockeywetter.js" defer></script>
+<script src="/radio-player.js" defer></script>
+<script src="/radio-navigation.js" defer></script>
 </body>
 </html>

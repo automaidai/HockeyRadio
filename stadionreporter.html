@@ -9,35 +9,22 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="updates.css">
-  <link rel="stylesheet" href="stadionreporter.css">
-  <style>
-    /* Blur only the six demo photographs; keep their number overlays crisp. */
-    .reporter-grid .reporter-portrait::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      backdrop-filter: blur(7px) brightness(.9) saturate(.9);
-      -webkit-backdrop-filter: blur(7px) brightness(.9) saturate(.9);
-      pointer-events: none;
-    }
   
-    .reporter-record-link{margin-top:14px;background:#0b203f;color:#fff;border:1px solid #05d9ff70;box-shadow:0 8px 22px #0003}
-    .reporter-record-link:hover{background:#142f52;border-color:#05d9ff}
-    .reporter-record-icon{display:inline-block;width:18px;height:18px;flex:none}
-  </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/eishockeywetter.css">
+  <link rel="stylesheet" href="/stadionreporter.css">
 </head>
 <body class="stadionreporter-page">
+<div class="radio-page-content" data-radio-page="reporters">
   <a class="skip" href="#main">Zum Inhalt</a>
   <header class="header">
     <a class="brand" href="/" aria-label="HockeyRadio – Startseite"><img src="logo-2.svg" width="234" height="31" alt="HockeyRadio"></a>
     <nav aria-label="Hauptnavigation">
-      <a href="/#start">Start</a><a href="/#programm">Programm</a><a class="active" href="/stadionreporter.html" aria-current="page">Stadionreporter</a><a href="/#fragen">Hören &amp; Hilfe</a><a href="/#partner-werden">Partner werden</a>
+      <a href="/#start">Start</a><a href="/#programm">Programm</a><a href="/eishockeywetter">Eishockeywetter</a><a class="active" href="/stadionreporter" aria-current="page">Stadionreporter</a><a href="/#fragen">Hören &amp; Hilfe</a><a href="/#partner-werden">Partner werden</a>
     </nav>
-    <a class="button small" href="#radio-player"><span class="play-icon" aria-hidden="true">▶</span> Jetzt hören</a>
+    <button class="button small play-trigger" type="button"><span class="play-icon" aria-hidden="true">▶</span> Jetzt hören</button>
     <button class="menu-toggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
   </header>
 
@@ -100,30 +87,14 @@
 
   </main>
 
-  <footer class="footer wrap"><div class="footer-main"><a href="/" aria-label="Zur Startseite"><img src="logo-2.svg" width="230" height="30" alt="HockeyRadio"></a><div class="footer-links"><a href="/#programm">Programm</a><a href="/stadionreporter.html" aria-current="page">Stadionreporter</a><a href="/#partner-werden">Partner werden</a><a href="https://sprade.tv" target="_blank" rel="noopener noreferrer">SpradeTV ↗</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> HockeyRadio · Powered by SpradeTV &amp; Blueline</span><span>Dein Eishockey. Dein Radio.</span></div></footer>
-
-  <aside class="radio-player" id="radio-player" aria-label="HockeyRadio Livestream"><div class="player-brand"><img src="logo-1.svg" width="70" height="31" alt="HockeyRadio"><div><span class="on-air"><i></i> HOCKEYRADIO</span><strong id="stream-status" role="status">Dein Eishockey. Dein Radio.</strong></div></div><div class="player-center"><button id="stream-toggle" class="player-play" aria-label="Livestream starten"><span class="play-icon" aria-hidden="true">▶</span></button><span class="stream-label">RADIO / LIVE</span></div><div class="player-tools"><a href="https://play.radioking.io/hockey-radio" target="_blank" rel="noopener noreferrer" aria-label="Stream in neuem Tab öffnen">↗</a></div><audio id="stream-audio" preload="none" src="https://play.radioking.io/hockey-radio"></audio></aside>
-  <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.header nav');
-    menuButton.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
-    });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => nav.classList.remove('open')));
-    const audio = document.querySelector('#stream-audio');
-    const toggle = document.querySelector('#stream-toggle');
-    const status = document.querySelector('#stream-status');
-    toggle.addEventListener('click', async () => {
-      if (!audio.paused) { audio.pause(); return; }
-      status.textContent = 'Verbindung zum Stream …';
-      try { await audio.play(); } catch { status.textContent = 'Stream nicht erreichbar. Bitte erneut starten.'; }
-    });
-    audio.addEventListener('playing', () => { status.textContent = 'Du hörst HockeyRadio · Live'; toggle.querySelector('.play-icon').textContent = 'Ⅱ'; });
-    audio.addEventListener('pause', () => { status.textContent = 'Stream pausiert'; toggle.querySelector('.play-icon').textContent = '▶'; });
-    audio.addEventListener('error', () => { status.textContent = 'Verbindung unterbrochen. Bitte erneut starten.'; });
-    document.querySelector('#year').textContent = new Date().getFullYear();
-  </script>
+  <footer class="footer wrap"><div class="footer-main"><a href="/" aria-label="Zur Startseite"><img src="logo-2.svg" width="230" height="30" alt="HockeyRadio"></a><div class="footer-links"><a href="/#programm">Programm</a><a href="/stadionreporter" aria-current="page">Stadionreporter</a><a href="/#partner-werden">Partner werden</a><a href="https://sprade.tv" target="_blank" rel="noopener noreferrer">SpradeTV ↗</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> HockeyRadio · Powered by SpradeTV &amp; Blueline</span><span>Dein Eishockey. Dein Radio.</span></div></footer>
+</div>
+<aside class="radio-player" aria-label="HockeyRadio Livestream"><div class="player-brand"><img src="logo-1.svg" width="70" height="31" alt="HockeyRadio"><div><span class="on-air"><i></i> HOCKEYRADIO</span><strong id="player-status" role="status">Dein Eishockey. Dein Radio.</strong></div></div><div class="player-center"><button id="player-toggle" class="player-play play-trigger" aria-label="Livestream starten"><span class="play-icon">▶</span></button><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="stream-label">RADIO / LIVE</span></div><div class="player-tools"><button id="mute" aria-label="Ton ausschalten">♪</button><input id="volume" class="volume-control" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Lautstärke"><button id="favorite" aria-label="Sender merken" aria-pressed="false">♡</button><a href="https://play.radioking.io/hockey-radio" target="_blank" rel="noopener noreferrer" aria-label="Stream in neuem Tab öffnen">↗</a></div><audio id="audio" preload="none" src="https://play.radioking.io/hockey-radio"></audio></aside>
+<script src="/schedule.js" defer></script>
+<script src="/programme-data.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/eishockeywetter.js" defer></script>
+<script src="/radio-player.js" defer></script>
+<script src="/radio-navigation.js" defer></script>
 </body>
 </html>

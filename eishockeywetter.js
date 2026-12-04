@@ -1,10 +1,12 @@
 'use strict';
-(() => {
+document.addEventListener('hockeyradio:page',({detail:page})=>{
+  if(page.dataset.radioPage!=='weather'||page.dataset.weatherReady)return;
+  page.dataset.weatherReady='true';
   const colors={'DEL2':'#05d9ff','Oberliga Nord':'#70e1a1','Oberliga Süd':'#ffb85c','Bayernliga':'#c998ff'};
   const leagueOrder=['DEL2','Oberliga Nord','Oberliga Süd','Bayernliga'];
   const mapCenter={lon:10.437,lat:55.058,scale:54};
   const state={rows:[],filter:'Alle',selected:null};
-  const points=document.querySelector('#weather-points'),list=document.querySelector('#weather-list'),status=document.querySelector('#weather-status');
+  const points=page.querySelector('#weather-points'),list=page.querySelector('#weather-list'),status=page.querySelector('#weather-status');
   const svgNS='http://www.w3.org/2000/svg';
   const escapeHtml=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const project=(lat,lon)=>({x:320+(lon-mapCenter.lon)*mapCenter.scale*Math.cos(51*Math.PI/180),y:45+(mapCenter.lat-lat)*mapCenter.scale});
@@ -14,13 +16,13 @@
     const active=state.filter;
     points.querySelectorAll('.weather-point').forEach(el=>el.classList.toggle('is-hidden',active!=='Alle'&&el.dataset.league!==active));
     list.querySelectorAll('.weather-group-title,.weather-row').forEach(el=>el.hidden=active!=='Alle'&&el.dataset.league!==active);
-    document.querySelectorAll('.weather-filters button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.league===active)));
+    page.querySelectorAll('.weather-filters button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.league===active)));
     const visible=state.rows.filter(row=>active==='Alle'||row.league===active).length;
-    document.querySelector('#location-count').textContent=String(visible);
+    page.querySelector('#location-count').textContent=String(visible);
   }
   function selectLocation(row){
     state.selected=row.location;
-    document.querySelectorAll('.weather-point,.weather-row').forEach(el=>el.classList.toggle('is-selected',el.dataset.location===row.location));
+    page.querySelectorAll('.weather-point,.weather-row').forEach(el=>el.classList.toggle('is-selected',el.dataset.location===row.location));
     const node=points.querySelector(`[data-location="${CSS.escape(row.location)}"]`);
     if(node){node.classList.add('is-selected');node.focus({preventScroll:true});}
   }
@@ -37,7 +39,7 @@
       if(index===0||rows[index-1].league!==row.league){const heading=document.createElement('p');heading.className='weather-group-title';heading.dataset.league=row.league;heading.innerHTML=`<span style="color:${color}">●</span> ${escapeHtml(row.league)}`;list.append(heading);}
       const item=document.createElement('button');item.type='button';item.className='weather-row';item.dataset.league=row.league;item.dataset.location=row.location;item.innerHTML=`<span class="weather-row-main"><span class="legend-dot" style="--point:${color}"></span><span class="weather-row-name">${escapeHtml(row.location)}</span></span><span class="weather-row-temp">${escapeHtml(tempText(row.temp))}</span>`;item.addEventListener('click',()=>selectLocation(row));list.append(item);
     });
-    const legend=document.querySelector('#weather-legend');legend.innerHTML=leagueOrder.map(league=>`<span class="legend-item"><span class="legend-dot" style="--point:${colors[league]}"></span>${escapeHtml(shortLabel(league))}</span>`).join('');
+    const legend=page.querySelector('#weather-legend');legend.innerHTML=leagueOrder.map(league=>`<span class="legend-item"><span class="legend-dot" style="--point:${colors[league]}"></span>${escapeHtml(shortLabel(league))}</span>`).join('');
     applyFilter();
   }
   async function load(){
@@ -49,7 +51,8 @@
       status.textContent=`${data.stale?'Letzter verfügbarer Stand':'Datenstand'}${sourceStamp?` · ${sourceStamp}`:''}`;
     }catch{status.textContent='Wetterdaten sind gerade nicht erreichbar.';list.innerHTML='<p class="weather-placeholder">Bitte später erneut versuchen.</p>';}
   }
-  document.querySelectorAll('.weather-filters button').forEach(button=>button.addEventListener('click',()=>{state.filter=button.dataset.league;applyFilter();}));
-  const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.header nav');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});
-  load();setInterval(()=>{if(document.visibilityState==='visible')load();},60000);
-})();
+  page.querySelectorAll('.weather-filters button').forEach(button=>button.addEventListener('click',()=>{state.filter=button.dataset.league;applyFilter();}));
+  load();setIntervaldocument.addEventListener('hockeyradio:page',({detail:page})=>{
+  if(page.dataset.radioPage!=='weather'||page.dataset.weatherReady)return;
+  page.dataset.weatherReady='true';if(page.isConnected&&document.visibilityState==='visible')load();},60000);
+});
