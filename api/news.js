@@ -5,7 +5,11 @@ module.exports=async(req,res)=>{
  const origin=req.headers.origin;
  if(!origin||!['https:','http:'].includes((()=>{try{return new URL(origin).protocol;}catch{return '';}})())||new URL(origin).host!==req.headers.host)return res.status(403).json({error:'Ungültige Anfrage.'});
  let body=req.body;try{if(typeof body==='string')body=JSON.parse(body);}catch{return res.status(400).json({error:'Ungültige Daten.'});}
- const {studio='news',topic,newsFormat,filename,details='',content,key}=body||{};
+ const {studio='news',topic,newsFormat,filename,details='',content,key,consent,consentVersion}=body||{};
+ const greetingConsentVersion='fangruss-de-v1';
+ const isGreeting=studio==='fangruss';
+ if(isGreeting&&(consent!==true||consentVersion!==greetingConsentVersion))
+  return res.status(400).json({error:'Bitte lade das Formular neu und bestätige deine Einwilligung.'});
  const studios={news:'Eishockey NEWS',ergebnisse:'Dennis · Ergebnisse',spielankuendigungen:'Dennis · Spielankündigungen',ergebnisticker:'Dennis · Ticker',stadionreporter:'Stadion Reporter',fangruss:'Fangruß'};
  const studioFileLabels={ergebnisse:'Ergebnisse',spielankuendigungen:'Spielankündigungen',ergebnisticker:'Ticker'};
  const newsFormats={weekend:'Berichte vom Wochenende',midweek:'News ab Mittwoch'};
@@ -24,11 +28,26 @@ module.exports=async(req,res)=>{
  const stableFilename=studio==='fangruss'||(studio==='stadionreporter'&&typeof filename==='string'&&newStadiumFilenamePattern.test(filename));
  if(!Object.hasOwn(studios,studio)||!validNews||!validStudio||!validGreeting||!validStadium||(!stableFilename&&!filenameHasKey)||typeof details!=='string'||details.length>900||typeof content!=='string'||content.length>3900000||!/^[A-Za-z0-9+/]+={0,2}$/.test(content)||!/^[-a-f0-9]{36}$/.test(key||''))return res.status(400).json({error:'Ungültige oder zu große Aufnahme.'});
  const audio=Buffer.from(content,'base64');if(audio.length<100||!(audio.subarray(0,3).toString()==='ID3'||(audio[0]===255&&(audio[1]&224)===224)))return res.status(400).json({error:'Bitte eine MP3 senden.'});
+ // Fan greetings are a separate editorial inbox, not the news or RadioKing pipeline.
+ if(isGreeting){
+  const webhook=process.env.FANGRUSS_MAKE_WEBHOOK_URL;
+  const auth=process.env.FANGRUSS_MAKE_TOKEN;
+  if(!webhook||!auth)return res.status(503).json({error:'Fangrüße können gerade nicht entgegengenommen werden.'});
+  const consentAt=new Date().toISOString();
+  const attachmentName=filename.replace(/\.mp3$/, `_${key}.mp3`);
+  try{
+   const response=await fetch(webhook,{method:'POST',signal:AbortSignal.timeout(20000),headers:{'Content-Type':'application/json'},body:JSON.stringify({auth,key,filename:attachmentName,content,consent:true,consentVersion:greetingConsentVersion,consentAt})});
+   if(!response.ok)throw Error('fangruss save');
+   const receipt=await response.json();
+   if(receipt?.ok!==true||receipt.key!==key)throw Error('fangruss receipt');
+   return res.status(200).json({ok:true,destination:'drive',studio,reference:key});
+  }catch{return res.status(502).json({error:'Aufnahme und Einwilligung konnten nicht gemeinsam bestätigt werden. Bitte versuche es später erneut.'});}
+ }
  const date=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Berlin'});
  const topicLabel=studio==='news'?` · ${newsFormats[newsFormat]} · ${topic}`:studioFilenamePattern?` · ${topic}`:'';
  const detailLine=details.trim()?`Angaben für die Aufnahme:\n${details.trim()}\n`:'';
  const safeName=studio.replace(/[^a-z0-9-]/gi,'-');
- const attachmentName=studio==='news'||studioFilenamePattern||studio==='stadionreporter'||studio==='fangruss'?filename:`HockeyRadio-${safeName}-${date}_${key}.mp3`;
+ const attachmentName=studio==='news'||studioFilenamePattern||studio==='stadionreporter'?filename:`HockeyRadio-${safeName}-${date}_${key}.mp3`;
  const hasMakeConfig=Boolean(process.env.NEWS_MAKE_WEBHOOK_URL||process.env.NEWS_WEBHOOK_API_KEY);
  if(hasMakeConfig){
   if(!process.env.NEWS_MAKE_WEBHOOK_URL||!process.env.NEWS_WEBHOOK_API_KEY)return res.status(503).json({error:'Die automatische Ablage ist noch nicht vollständig eingerichtet. Bitte MP3 herunterladen.'});
