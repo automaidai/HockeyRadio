@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const studios={
- news:{label:'News',headline:'Eishockeynews',second:'Unsere Eiszeit.',intro:'Nimm deinen Beitrag direkt im Browser auf, mische auf Wunsch Musik dazu und sende die fertige MP3 an die Redaktion.',hint:'Wähle den News-Bereich aus und starte, wenn du bereit bist.',topic:true},
+ news:{label:'News',headline:'Eishockeynews',intro:'Nimm deinen Beitrag direkt im Browser auf, mische auf Wunsch Musik dazu und sende die fertige MP3 an die Redaktion.',hint:'Wähle den News-Bereich aus und starte, wenn du bereit bist.',topic:true},
  ergebnisse:{label:'Ergebnisse',headline:'Ergebnisse.',second:'',intro:'',hint:'Wähle die Liga für deinen Ergebnisbeitrag.',fixedMusic:true,leagueSelect:true},
  spielankuendigungen:{label:'Spielankündigungen',headline:'Spielankündigungen',second:'',intro:'',hint:'Wähle die Liga für deine Spielankündigung.',fixedMusic:true,leagueSelect:true},
  ergebnisticker:{label:'Ticker',headline:'Ticker',second:'',intro:'',hint:'Wähle die Liga für dein Ticker-Update.',fixedMusic:true,leagueSelect:true},
