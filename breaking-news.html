@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#07112a">
+  <title>Breaking News · HockeyRadio</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--cyan:#05d9ff;--red:#f34f6c;--text:#f5f8ff;--muted:#a8b6d8}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#14345d 0,transparent 42%),#07112a;color:var(--text);font:16px/1.55 Inter,system-ui,sans-serif}
+    main{width:min(100% - 40px,800px);margin:auto;padding:34px 0 54px}.brand img{display:block;width:200px;height:auto}.brand{display:inline-block;margin-bottom:42px}
+    .eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--red);margin:0 0 10px}h1{font:800 clamp(52px,10vw,82px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}h1 span{color:var(--red)}.intro{color:var(--muted);max-width:620px;margin:18px 0 26px}
+    form{border:1px solid #34496d;border-radius:18px;background:linear-gradient(145deg,#112448,#0a1734);padding:clamp(20px,5vw,36px);box-shadow:0 24px 80px #0003}label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}textarea,input{width:100%;border:1px solid #405477;border-radius:8px;background:#07132e;color:white;padding:13px;font:inherit}textarea{min-height:220px;resize:vertical}input{min-height:48px}textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.counter{color:var(--muted);font-size:12px;text-align:right;margin:5px 0 20px}.help{font-size:13px;color:var(--muted);margin:8px 0 24px}.send{width:100%;min-height:52px;padding:12px 18px;font:800 15px Inter,system-ui,sans-serif;border:0;border-radius:8px;color:#fff;background:#b92848;cursor:pointer}.send:hover{background:#d5395b}.send:disabled{opacity:.52;cursor:not-allowed}.note{font-size:13px;margin:14px 0 0;color:var(--muted)}#status{margin:16px 0 0;font-size:14px;min-height:24px;color:var(--muted)}#status[data-kind=success]{color:#71f0bd}#status[data-kind=error]{color:#ff93a6}
+    @media(max-width:620px){main{width:calc(100% - 28px);padding-top:22px}.brand{margin-bottom:28px}.brand img{width:158px}textarea{min-height:180px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/" aria-label="HockeyRadio Startseite"><img src="/logo-1.svg" alt="HockeyRadio"></a>
+    <p class="eyebrow">HOCKEYRADIO · REDAKTION</p>
+    <h1>BREAKING <span>NEWS</span></h1>
+    <p class="intro">Verfasse deinen sendefertigen Meldungstext. Nach dem Absenden wird daraus ein Audiobeitrag für das laufende Programm produziert.</p>
+    <form id="breaking-form">
+      <label for="message">Meldungstext</label>
+      <textarea id="message" maxlength="1500" required placeholder="Hier den Text der Eilmeldung eingeben …"></textarea>
+      <p class="counter"><span id="count">0</span> / 1500 Zeichen</p>
+      <label for="code">Redaktionscode</label>
+      <input id="code" type="password" maxlength="256" autocomplete="off" required>
+      <p class="help">Nur für berechtigte Redaktionsmitglieder.</p>
+      <button class="send" type="submit" id="send" disabled>Breaking News ins Programm senden</button>
+      <p class="note">Bitte Inhalt und Namen vor dem Senden prüfen. Der Beitrag ist für die nächstmögliche Stelle im laufenden Programm vorgesehen.</p>
+      <p id="status" role="status" aria-live="polite">Verbindung wird geprüft …</p>
+    </form>
+  </main>
+  <script>
+    'use strict';
+    const form=document.querySelector('#breaking-form'),message=document.querySelector('#message'),code=document.querySelector('#code'),send=document.querySelector('#send'),status=document.querySelector('#status'),count=document.querySelector('#count');
+    let ready=false,busy=false,key=null,lastText='';
+    function say(text,kind=''){status.textContent=text;status.dataset.kind=kind;}
+    function state(){send.disabled=!ready||busy||!message.value.trim()||!code.value;count.textContent=message.value.length;}
+    message.addEventListener('input',state);code.addEventListener('input',state);
+    fetch('/api/breaking-news',{cache:'no-store'}).then(async response=>{
+      const data=await response.json();ready=response.ok&&data.ready===true;
+      say(ready?'Bereit für eine Eilmeldung.':'Die Verbindung zu Make ist noch nicht eingerichtet.',ready?'':'error');state();
+    }).catch(()=>{say('Die Verbindung konnte nicht geprüft werden. Bitte lade die Seite neu.','error');state();});
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();if(!ready||busy)return;
+      const text=message.value.trim();if(!text||!code.value)return;
+      if(!window.confirm('Diese Eilmeldung zur sofortigen Produktion und Einplanung übergeben?'))return;
+      if(text!==lastText||!key){key=crypto.randomUUID();lastText=text;}
+      busy=true;message.readOnly=true;code.readOnly=true;state();say('Meldung wird an Make übergeben …');
+      try{
+        const response=await fetch('/api/breaking-news',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,key,code:code.value})});
+        const data=await response.json();
+        if(!response.ok||data.ok!==true||data.key!==key)throw Error(data.error||'Übergabe nicht bestätigt.');
+        say('Meldung von Make angenommen. Produktion und Einplanung erfolgen dort.','success');
+        message.value='';key=null;lastText='';
+      }catch(error){say(error.message+' Bitte den Make-Verlauf prüfen, bevor du erneut sendest.','error');}
+      finally{busy=false;message.readOnly=false;code.readOnly=false;state();}
+    });
+  </script>
+</body>
+</html>
