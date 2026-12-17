@@ -6,7 +6,7 @@ function configuration(){
   const url=process.env.BREAKING_NEWS_MAKE_WEBHOOK_URL;
   const apiKey=process.env.BREAKING_NEWS_MAKE_API_KEY;
   const code=process.env.BREAKING_NEWS_EDITOR_CODE;
-  if(!url||!apiKey||!code||code.length<16)return null;
+  if(!url||!apiKey||!code||!(/^\d{6}$/.test(code)||code.length>=16))return null;
   try{
     const parsed=new URL(url);
     if(parsed.protocol!=='https:'||!/^hook(?:\.[a-z0-9-]+)?\.make\.com$/i.test(parsed.hostname)||parsed.username||parsed.password||parsed.port)return null;
