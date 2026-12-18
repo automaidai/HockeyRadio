@@ -16,6 +16,7 @@
     main{width:min(100% - 40px,800px);margin:auto;padding:34px 0 54px}.brand img{display:block;width:200px;height:auto}.brand{display:inline-block;margin-bottom:42px}
     .eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--red);margin:0 0 10px}h1{font:800 clamp(52px,10vw,82px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}h1 span{color:var(--red)}.intro{color:var(--muted);max-width:620px;margin:18px 0 26px}
     form{border:1px solid #34496d;border-radius:18px;background:linear-gradient(145deg,#112448,#0a1734);padding:clamp(20px,5vw,36px);box-shadow:0 24px 80px #0003}label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}textarea,input{width:100%;border:1px solid #405477;border-radius:8px;background:#07132e;color:white;padding:13px;font:inherit}textarea{min-height:220px;resize:vertical}input{min-height:48px}textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.counter{color:var(--muted);font-size:12px;text-align:right;margin:5px 0 20px}.help{font-size:13px;color:var(--muted);margin:8px 0 24px}.send{width:100%;min-height:52px;padding:12px 18px;font:800 15px Inter,system-ui,sans-serif;border:0;border-radius:8px;color:#fff;background:#b92848;cursor:pointer}.send:hover{background:#d5395b}.send:disabled{opacity:.52;cursor:not-allowed}.note{font-size:13px;margin:14px 0 0;color:var(--muted)}#status{margin:16px 0 0;font-size:14px;min-height:24px;color:var(--muted)}#status[data-kind=success]{color:#71f0bd}#status[data-kind=error]{color:#ff93a6}
+    .history{margin-top:30px;border:1px solid #34496d;border-radius:18px;background:#0b1b38;padding:clamp(18px,4vw,30px)}.history-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.history h2{font:800 30px/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}.refresh{font:700 13px Inter,system-ui,sans-serif;border:1px solid #405477;background:#112448;color:var(--text);border-radius:8px;padding:10px 14px;cursor:pointer}.refresh:hover{border-color:var(--cyan)}.refresh:disabled{opacity:.5;cursor:not-allowed}.history-status{font-size:13px;color:var(--muted);margin:14px 0 0}.history-status[data-kind=error]{color:#ff93a6}.history-list{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:14px}.history-list:empty{display:none}.history-list li{position:relative;margin-left:12px;border:1px solid #3b587d;background:linear-gradient(145deg,#193657,#14294c);border-radius:16px 16px 16px 4px;padding:14px 17px;min-width:0}.history-list li:before{content:"";position:absolute;bottom:0;left:-9px;width:10px;height:12px;background:#14294c;clip-path:polygon(100% 0,100% 100%,0 100%)}.history-list p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 9px;font-size:15px}.history-list time{display:block;color:#a8b6d8;font-size:12px;text-align:right}
     @media(max-width:620px){main{width:calc(100% - 28px);padding-top:22px}.brand{margin-bottom:28px}.brand img{width:158px}textarea{min-height:180px}}
   </style>
 </head>
@@ -36,14 +37,46 @@
       <p class="note">Bitte Inhalt und Namen vor dem Senden prüfen. Der Beitrag ist für die nächstmögliche Stelle im laufenden Programm vorgesehen.</p>
       <p id="status" role="status" aria-live="polite">Verbindung wird geprüft …</p>
     </form>
+    <section class="history" aria-labelledby="history-title">
+      <div class="history-head">
+        <h2 id="history-title">Letzte 10 Meldungen</h2>
+        <button id="refresh-history" class="refresh" type="button" disabled>Verlauf laden</button>
+      </div>
+      <p id="history-status" class="history-status" role="status" aria-live="polite">Redaktionscode oben eingeben, um den gemeinsamen Verlauf zu laden.</p>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
   </main>
   <script>
     'use strict';
     const form=document.querySelector('#breaking-form'),message=document.querySelector('#message'),code=document.querySelector('#code'),send=document.querySelector('#send'),status=document.querySelector('#status'),count=document.querySelector('#count');
-    let ready=false,busy=false,key=null,lastText='';
+    const refresh=document.querySelector('#refresh-history'),historyStatus=document.querySelector('#history-status'),historyList=document.querySelector('#history-list');
+    const dateFormat=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',dateStyle:'medium',timeStyle:'short'});
+    let ready=false,busy=false,key=null,lastText='',historyBusy=false,historyGeneration=0;
+    function historySay(text,kind=''){historyStatus.textContent=text;historyStatus.dataset.kind=kind;}
+    async function loadHistory(){
+      if(!code.value||!ready||busy||historyBusy)return;
+      const generation=++historyGeneration;
+      historyBusy=true;state();historySay('Verlauf wird geladen …');
+      try{
+        const response=await fetch('/api/breaking-news',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'history',code:code.value})});
+        const data=await response.json();
+        if(generation!==historyGeneration)return;
+        if(!response.ok||data.ok!==true||!Array.isArray(data.items))throw Error(data.error||'Verlauf konnte nicht geladen werden.');
+        const entries=data.items.slice(0,10).map(item=>{
+          const li=document.createElement('li'),p=document.createElement('p'),time=document.createElement('time');
+          p.textContent=item.text;time.dateTime=item.submittedAt;time.textContent=dateFormat.format(new Date(item.submittedAt))+' Uhr';
+          li.append(p,time);return li;
+        });
+        historyList.replaceChildren(...entries);
+        refresh.textContent='Aktualisieren';
+        historySay(entries.length?'Erfolgreich produzierte und eingeplante Beiträge · neueste zuerst':'Noch keine Meldungen im Verlauf.');
+      }catch(error){if(generation===historyGeneration){historyList.replaceChildren();historySay(error.message,'error');}}
+      finally{if(generation===historyGeneration){historyBusy=false;state();}}
+    }
+    refresh.addEventListener('click',loadHistory);
     function say(text,kind=''){status.textContent=text;status.dataset.kind=kind;}
-    function state(){send.disabled=!ready||busy||!message.value.trim()||!code.value;count.textContent=message.value.length;}
-    message.addEventListener('input',state);code.addEventListener('input',state);
+    function state(){send.disabled=!ready||busy||!message.value.trim()||!code.value;count.textContent=message.value.length;refresh.disabled=!ready||busy||historyBusy||!code.value;}
+    message.addEventListener('input',state);code.addEventListener('input',()=>{historyGeneration++;historyBusy=false;historyList.replaceChildren();refresh.textContent='Verlauf laden';historySay('Redaktionscode oben eingeben, um den gemeinsamen Verlauf zu laden.');state();});
     fetch('/api/breaking-news',{cache:'no-store'}).then(async response=>{
       const data=await response.json();ready=response.ok&&data.ready===true;
       say(ready?'Bereit für eine Eilmeldung.':'Die Verbindung zu Make ist noch nicht eingerichtet.',ready?'':'error');state();
@@ -59,7 +92,7 @@
         const data=await response.json();
         if(!response.ok||data.ok!==true||data.key!==key)throw Error(data.error||'Übergabe nicht bestätigt.');
         say('Meldung von Make angenommen. Produktion und Einplanung erfolgen dort.','success');
-        message.value='';key=null;lastText='';
+        message.value='';key=null;lastText='';historySay('Nach Abschluss der Produktion erscheint die Meldung beim Aktualisieren des Verlaufs.');
       }catch(error){say(error.message+' Bitte den Make-Verlauf prüfen, bevor du erneut sendest.','error');}
       finally{busy=false;message.readOnly=false;code.readOnly=false;state();}
     });
