@@ -1,5 +1,5 @@
 'use strict';
-const {createHash,timingSafeEqual}=require('node:crypto');
+const {createHash,timingSafeEqual,randomUUID}=require('node:crypto');
 const hash=value=>createHash('sha256').update(value,'utf8').digest();
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function configuration(){
@@ -27,8 +27,23 @@ module.exports=async(req,res)=>{
   if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return res.status(415).json({error:'Ungültiger Inhaltstyp.'});
   let body=req.body;
   try{if(typeof body==='string')body=JSON.parse(body);}catch{return res.status(400).json({error:'Ungültige Anfrage.'});}
-  const {text,key,code}=body||{};
+  const {text,key,code,action}=body||{};
   if(typeof code!=='string'||code.length>256||!timingSafeEqual(hash(code),hash(config.code)))return res.status(403).json({error:'Ungültiger Redaktionscode.'});
+  if(action==='history'){
+    try{
+      const response=await fetch(config.url,{
+        method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),
+        headers:{'Content-Type':'application/json','x-make-apikey':config.apiKey},
+        body:JSON.stringify({studio:'breaking-news-history',text:'history',key:randomUUID(),submittedAt:new Date().toISOString()})
+      });
+      if(!response.ok)throw Error('Webhook rejected');
+      const result=await response.json();
+      if(result?.ok!==true||!Array.isArray(result.items))throw Error('Missing history');
+      const items=result.items.map(item=>item?.data??item).filter(item=>typeof item?.text==='string'&&item.text.trim()&&item.text.length<=1500&&typeof item.submittedAt==='string'&&Number.isFinite(Date.parse(item.submittedAt))).map(item=>({text:item.text,submittedAt:new Date(item.submittedAt).toISOString()})).sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt)).slice(0,10);
+      return res.status(200).json({ok:true,items});
+    }catch{return res.status(502).json({error:'Der Meldungsverlauf konnte nicht geladen werden.'});}
+  }
+  if(action!==undefined&&action!=='send')return res.status(400).json({error:'Ungültige Aktion.'});
   if(typeof text!=='string'||text.length>1500||!text.trim()||typeof key!=='string'||!uuid.test(key))return res.status(400).json({error:'Ungültiger Meldungstext oder Auftrags-ID.'});
   try{
     const response=await fetch(config.url,{
