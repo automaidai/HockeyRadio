@@ -71,7 +71,7 @@
         <h2 id="history-title">Letzte 10 Meldungen</h2>
         <button id="refresh-history" class="refresh" type="button" disabled>Verlauf laden</button>
       </div>
-      <p id="history-status" class="history-status" role="status" aria-live="polite">Redaktionscode oben eingeben, um den gemeinsamen Verlauf zu laden.</p>
+      <p id="history-status" class="history-status" role="status" aria-live="polite">Die letzten Meldungen werden geladen …</p>
       <ul id="history-list" class="history-list"></ul>
     </section>
   </main>
@@ -83,11 +83,11 @@
     let ready=false,busy=false,key=null,lastText='',historyBusy=false,historyGeneration=0;
     function historySay(text,kind=''){historyStatus.textContent=text;historyStatus.dataset.kind=kind;}
     async function loadHistory(){
-      if(!code.value||!ready||busy||historyBusy)return;
+      if(!ready||busy||historyBusy)return;
       const generation=++historyGeneration;
       historyBusy=true;state();historySay('Verlauf wird geladen …');
       try{
-        const response=await fetch('/api/breaking-news',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'history',code:code.value})});
+        const response=await fetch('/api/breaking-news',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',body:JSON.stringify({action:'history'})});
         const data=await response.json();
         if(generation!==historyGeneration)return;
         if(!response.ok||data.ok!==true||!Array.isArray(data.items))throw Error(data.error||'Verlauf konnte nicht geladen werden.');
@@ -104,12 +104,12 @@
     }
     refresh.addEventListener('click',loadHistory);
     function say(text,kind=''){status.textContent=text;status.dataset.kind=kind;}
-    function state(){send.disabled=!ready||busy||!message.value.trim()||!code.value;count.textContent=message.value.length;refresh.disabled=!ready||busy||historyBusy||!code.value;}
-    message.addEventListener('input',state);code.addEventListener('input',()=>{historyGeneration++;historyBusy=false;historyList.replaceChildren();refresh.textContent='Verlauf laden';historySay('Redaktionscode oben eingeben, um den gemeinsamen Verlauf zu laden.');state();});
+    function state(){send.disabled=!ready||busy||!message.value.trim()||!code.value;count.textContent=message.value.length;refresh.disabled=!ready||busy||historyBusy;}
+    message.addEventListener('input',state);code.addEventListener('input',state);
     fetch('/api/breaking-news',{cache:'no-store'}).then(async response=>{
       const data=await response.json();ready=response.ok&&data.ready===true;
-      say(ready?'Bereit für eine Eilmeldung.':'Die Verbindung zu Make ist noch nicht eingerichtet.',ready?'':'error');state();
-    }).catch(()=>{say('Die Verbindung konnte nicht geprüft werden. Bitte lade die Seite neu.','error');state();});
+      say(ready?'Bereit für eine Eilmeldung.':'Die Verbindung zu Make ist noch nicht eingerichtet.',ready?'':'error');state();if(ready)loadHistory();else historySay('Der Verlauf ist derzeit nicht verfügbar.','error');
+    }).catch(()=>{say('Die Verbindung konnte nicht geprüft werden. Bitte lade die Seite neu.','error');historySay('Der Verlauf konnte nicht geladen werden.','error');state();});
     form.addEventListener('submit',async event=>{
       event.preventDefault();if(!ready||busy)return;
       const text=message.value.trim();if(!text||!code.value)return;
