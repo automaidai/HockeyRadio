@@ -17,7 +17,36 @@
     .eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--red);margin:0 0 10px}h1{font:800 clamp(52px,10vw,82px)/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}h1 span{color:var(--red)}.intro{color:var(--muted);max-width:620px;margin:18px 0 26px}
     form{border:1px solid #34496d;border-radius:18px;background:linear-gradient(145deg,#112448,#0a1734);padding:clamp(20px,5vw,36px);box-shadow:0 24px 80px #0003}label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}textarea,input{width:100%;border:1px solid #405477;border-radius:8px;background:#07132e;color:white;padding:13px;font:inherit}textarea{min-height:220px;resize:vertical}input{min-height:48px}textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.counter{color:var(--muted);font-size:12px;text-align:right;margin:5px 0 20px}.help{font-size:13px;color:var(--muted);margin:8px 0 24px}.send{width:100%;min-height:52px;padding:12px 18px;font:800 15px Inter,system-ui,sans-serif;border:0;border-radius:8px;color:#fff;background:#b92848;cursor:pointer}.send:hover{background:#d5395b}.send:disabled{opacity:.52;cursor:not-allowed}.note{font-size:13px;margin:14px 0 0;color:var(--muted)}#status{margin:16px 0 0;font-size:14px;min-height:24px;color:var(--muted)}#status[data-kind=success]{color:#71f0bd}#status[data-kind=error]{color:#ff93a6}
     .history{margin-top:30px;border:1px solid #34496d;border-radius:18px;background:#0b1b38;padding:clamp(18px,4vw,30px)}.history-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.history h2{font:800 30px/.95 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0}.refresh{font:700 13px Inter,system-ui,sans-serif;border:1px solid #405477;background:#112448;color:var(--text);border-radius:8px;padding:10px 14px;cursor:pointer}.refresh:hover{border-color:var(--cyan)}.refresh:disabled{opacity:.5;cursor:not-allowed}.history-status{font-size:13px;color:var(--muted);margin:14px 0 0}.history-status[data-kind=error]{color:#ff93a6}.history-list{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:14px}.history-list:empty{display:none}.history-list li{position:relative;margin-left:12px;border:1px solid #3b587d;background:linear-gradient(145deg,#193657,#14294c);border-radius:16px 16px 16px 4px;padding:14px 17px;min-width:0}.history-list li:before{content:"";position:absolute;bottom:0;left:-9px;width:10px;height:12px;background:#14294c;clip-path:polygon(100% 0,100% 100%,0 100%)}.history-list p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 9px;font-size:15px}.history-list time{display:block;color:#a8b6d8;font-size:12px;text-align:right}
-    @media(max-width:620px){main{width:calc(100% - 28px);padding-top:22px}.brand{margin-bottom:28px}.brand img{width:158px}textarea{min-height:180px}}
+    /* Compact editorial layout, with touch-friendly controls on mobile. */
+    main{padding:24px 0 36px}
+    .brand{margin-bottom:22px}.brand img{width:170px}
+    .eyebrow{margin-bottom:6px}h1{font-size:clamp(44px,9vw,66px)}
+    .intro{margin:10px 0 16px;font-size:15px;line-height:1.45}
+    form{padding:clamp(16px,3vw,24px)}
+    label{margin-bottom:5px}textarea,input{padding:10px 12px}
+    textarea{display:block;min-height:152px}input{min-height:44px}
+    .counter{margin:3px 0 12px}.help{margin:5px 0 12px}
+    .send{min-height:46px;padding:10px 14px}
+    .note{font-size:12px;margin:8px 0 0}#status{margin:8px 0 0;font-size:13px;min-height:20px}
+    .history{margin-top:16px;padding:clamp(14px,3vw,22px)}
+    .history-head{gap:8px}.history h2{font-size:26px}
+    .refresh{padding:8px 12px;min-height:40px}
+    .history-status{margin:8px 0 0}
+    .history-list{margin:12px 0 0;gap:9px}
+    .history-list li{padding:10px 13px}.history-list p{margin:0 0 5px;font-size:14px;line-height:1.45}
+    @media(max-width:620px){
+      main{width:calc(100% - 24px);padding:14px 0 24px}
+      .brand{margin-bottom:12px}.brand img{width:138px}
+      h1{font-size:clamp(40px,11vw,52px)}
+      .intro{margin:8px 0 12px;font-size:13px}
+      form{padding:14px;border-radius:14px}
+      textarea{min-height:120px}textarea,input{font-size:16px}
+      label{font-size:13px}.counter{margin-bottom:9px}
+      .help{font-size:12px;margin-bottom:10px}.note{line-height:1.35}
+      .history{margin-top:12px;padding:13px;border-radius:14px}.history h2{font-size:24px}
+      .refresh{min-height:44px}.history-list li{margin-left:7px;padding:9px 11px}
+      .history-list li:before{left:-6px;width:7px}.history-status{line-height:1.4}
+    }
   </style>
 </head>
 <body>
