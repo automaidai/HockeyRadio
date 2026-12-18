@@ -28,7 +28,6 @@ module.exports=async(req,res)=>{
   let body=req.body;
   try{if(typeof body==='string')body=JSON.parse(body);}catch{return res.status(400).json({error:'Ungültige Anfrage.'});}
   const {text,key,code,action}=body||{};
-  if(typeof code!=='string'||code.length>256||!timingSafeEqual(hash(code),hash(config.code)))return res.status(403).json({error:'Ungültiger Redaktionscode.'});
   if(action==='history'){
     try{
       const response=await fetch(config.url,{
@@ -43,6 +42,7 @@ module.exports=async(req,res)=>{
       return res.status(200).json({ok:true,items});
     }catch{return res.status(502).json({error:'Der Meldungsverlauf konnte nicht geladen werden.'});}
   }
+  if(typeof code!=='string'||code.length>256||!timingSafeEqual(hash(code),hash(config.code)))return res.status(403).json({error:'Ungültiger Redaktionscode.'});
   if(action!==undefined&&action!=='send')return res.status(400).json({error:'Ungültige Aktion.'});
   if(typeof text!=='string'||text.length>1500||!text.trim()||typeof key!=='string'||!uuid.test(key))return res.status(400).json({error:'Ungültiger Meldungstext oder Auftrags-ID.'});
   try{
